@@ -49,15 +49,13 @@ class YogaRegistration(models.Model):
         return f"{self.name} - {self.batch}"
     
 class MonthlyRenewal(models.Model):
-    BATCH_CHOICES = YogaRegistration.BATCH_CHOICES
-
     name = models.CharField(max_length=100)
     phone = models.CharField(max_length=15)
-    batch = models.CharField(max_length=20, choices=BATCH_CHOICES)
+    batch = models.CharField(max_length=20)
     renewal_month_number = models.CharField(max_length=50, default="2nd Month")
     
+    # Ensure this exact name matches what you put in admin.py list_display
+    razorpay_payment_id = models.CharField(max_length=100, blank=True, null=True)
+    
+    status = models.CharField(max_length=50, default="Pending Payment")
     submitted_at = models.DateTimeField(auto_now_add=True)
-    status = models.CharField(max_length=50, default="Pending Verification")
-
-    def __str__(self):
-        return f"{self.name} - Month {self.renewal_month_number} Renewal ({self.batch})"

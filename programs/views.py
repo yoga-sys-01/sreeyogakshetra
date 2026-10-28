@@ -129,7 +129,7 @@ def whatsapp_redirect_bridge(request, booking_id):
 
 @csrf_exempt
 def submit_renewal_api(request):
-    """Handles GPay payment confirmation submission"""
+    """Creates a pending renewal record and saves the renewal ID in session"""
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
@@ -138,9 +138,61 @@ def submit_renewal_api(request):
                 phone=data.get('phone'),
                 batch=data.get('batch'),
                 renewal_month_number=data.get('joining_month'),
-                status="Pending Verification"
+                status="Pending Payment"
+                # Make sure 'transaction_id' is NOT present here!
             )
-            return JsonResponse({'status': 'success', 'message': 'Renewal request submitted successfully!'})
+            # Store the renewal record ID in session to verify upon Razorpay redirect
+            request.session['pending_renewal_id'] = renewal.id
+            return JsonResponse({
+                'status': 'success', 
+                'renewal_id': renewal.id,
+                'message': 'Renewal request initialized successfully!'
+            })
         except Exception as e:
             return JsonResponse({'status': 'error', 'message': str(e)}, status=400)
     return JsonResponse({'status': 'error', 'message': 'Invalid request method'}, status=405)
+
+
+def renewal_payment_success_view(request):
+    """
+    Razorpay Payment Button redirects here after completing a renewal payment.
+    Updates the MonthlyRenewal status in the DB from 'Pending Payment' to 'Payment Success / Completed'.
+    """
+    params = {
+        k: v[0]
+        for k, v in parse_qs(request.META.get('QUERY_STRING', '').replace('?', '&')).items()
+    }
+
+    if request.method == 'POST':
+        for key, value in request.POST.items():
+            params[key] = value
+
+    is_razorpay_redirect = any(
+        params.get(k)
+        for k in (
+            'razorpay_payment_id',
+            'razorpay_payment_link_id',
+            'razorpay_payment_link_reference_id',
+            'razorpay_signature',
+        )
+    )
+
+    renewal_id = request.session.get('pending_renewal_id')
+
+    if not renewal_id:
+        return redirect('/renew/')
+
+    renewal = MonthlyRenewal.objects.filter(id=renewal_id).first()
+
+    if not renewal:
+        return redirect('/renew/')
+
+    # Mark as Paid in DB
+    renewal.status = "Payment Success / Completed"
+    renewal.save()
+
+    # Clear session key
+    if 'pending_renewal_id' in request.session:
+        request.session['pending_renewal_id'] = None
+
+    return render(request, 'renewal_success.html', {'user': renewal})

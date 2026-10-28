@@ -55,9 +55,9 @@ urlpatterns = [
         ),
     ),
     
-    path('renew/',views.renewal_page_view, name='renewal_page'),
+    path('renew/', views.renewal_page_view, name='renewal_page'),
+    path('renew/success/', program_views.renewal_payment_success_view, name='renewal_payment_success'),
     path('api/submit-renewal/', program_views.submit_renewal_api, name='submit_renewal_api'),
-
 ]
 
 

@@ -70,104 +70,26 @@
             font-size: 1.1rem;
             font-weight: 700;
             color: #1a202c;
-            margin-bottom: 4px;
+            margin-bottom: 10px;
         }
 
-        .upi-id-sub {
-            font-size: 0.88rem;
-            color: #64748b;
-            margin-bottom: 15px;
-        }
-
-        /* Yellow warning banner */
         .important-warning {
-            background-color: #fef9c3;
-            border: 1px solid #fef08a;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
             border-radius: 10px;
-            padding: 14px 16px;
-            color: #854d0e;
+            padding: 12px 14px;
+            color: #1e40af;
             font-size: 0.88rem;
             line-height: 1.45;
-            text-align: center;
+            text-align: left;
             margin-bottom: 18px;
             font-weight: 500;
         }
 
-        /* Copy Buttons */
-        .copy-btn {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            box-sizing: border-box;
-            margin-bottom: 10px;
-        }
-        .copy-phone-btn {
-            background-color: #0F9D58;
-            color: white;
-            border: none;
-        }
-        .copy-upi-btn {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #334155;
-        }
-
-        /* QR Frame Container */
-        .qr-card-wrapper {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 15px;
-            display: inline-block;
-            margin: 10px 0 15px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            max-width: 210px;
-            width: 100%;
-        }
-
-        .qr-card-wrapper img {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* Desktop Click Text Link */
-        .desktop-link {
-            color: #2563eb;
-            text-decoration: underline;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            display: inline-block;
-            margin-bottom: 16px;
-        }
-        .desktop-link:hover { color: #1d4ed8; }
-
-        /* Completed Payment Button */
-        .done-btn { 
-            background-color: #16a34a; 
-            color: white; 
-            padding: 14px; 
-            border: none; 
-            border-radius: 10px; 
-            font-size: 1rem; 
-            font-weight: 700; 
-            width: 100%; 
-            cursor: pointer; 
-            margin-top: 15px; 
-            display: none; 
-            box-sizing: border-box;
-        }
-
-        .timer-msg { 
-            margin-top: 12px; 
-            font-size: 0.85rem; 
-            color: #64748b; 
-            display: none;
+        .razorpay-container {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
         }
     </style>
 </head>
@@ -209,61 +131,30 @@
             </div>
 
             <!-- Proceed Button -->
-            <button type="button" id="proceedBtn" class="proceed-btn" onclick="showPaymentSection()">
-                🟢 Proceed to Payment (₹1500)
+            <button type="button" id="proceedBtn" class="proceed-btn" onclick="submitRenewalAndPay()">
+                🟢 Proceed to Pay ₹1500
             </button>
-
-            <!-- Main Payment Box -->
-            <div id="paymentBox" class="payment-box">
-                <div class="payment-title">Pay ₹1500 via Google Pay / UPI</div>
-                <div class="upi-id-sub">UPI ID: <strong>agastthya2003@oksbi</strong></div>
-
-                <!-- Yellow Warning Box -->
-                <div class="important-warning">
-                    ⚠️ <strong>Important Step:</strong><br>
-                    After completing the payment in your UPI app, please return to this screen and tap the "✅ I Have Completed Payment" button below to finalize your registration.
-                </div>
-
-                <!-- Option 1: Copy Phone Number -->
-                <button type="button" class="copy-btn copy-phone-btn" onclick="copyPhoneNumber()">
-                    📱 Tap to Copy Mobile Number (GPay)
-                </button>
-
-                <!-- Option 2: Copy UPI ID -->
-                <button type="button" class="copy-btn copy-upi-btn" onclick="copyUpiId()">
-                    📋 Tap to Copy UPI ID (agastthya2003@oksbi)
-                </button>
-
-                <!-- QR Code Frame -->
-                <div class="qr-card-wrapper">
-                    <img src="{% static 'images/agas_gpay.jpeg' %}" alt="UPI QR Code">
-                </div>
-
-                <br>
-
-                <!-- Desktop Scanned Link -->
-                <a class="desktop-link" onclick="handleDesktopClick()">
-                    Scanned QR Code?if yes then Click here
-                </a>
-
-                <!-- Countdown & Submission Button -->
-                <p id="timerText" class="timer-msg">
-                    Verification button unlocks in <span id="countdown">15</span> seconds...
-                </p>
-
-                <button id="submitBtn" type="button" class="done-btn" onclick="submitRenewal()">
-                    ✅ I Have Completed Payment
-                </button>
-            </div>
         </form>
+
+        <!-- Razorpay Payment Box (Separate container block) -->
+        <div id="paymentBox" class="payment-box">
+            <div class="payment-title">Pay ₹1500 via Razorpay</div>
+
+            <div class="important-warning">
+                ℹ️ Click the Razorpay button below to complete your payment securely via UPI, Cards, or NetBanking.
+            </div>
+
+            <!-- Embedded Razorpay Button wrapped cleanly inside its own form element[cite: 1] -->
+            <div class="razorpay-container">
+                <form>
+                    <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TswUaxg4X5G8sr" async> </script>
+                </form>
+            </div>
+        </div>
     </div>
 
 <script>
-    const UPI_ID = "agastthya2003@oksbi";
-    const PHONE_NUMBER = "638435115"; // Replace with your actual receiving phone number
-    let timerRunning = false;
-
-    function showPaymentSection() {
+    function submitRenewalAndPay() {
         const name = document.getElementById('name').value;
         const phone = document.getElementById('phone').value;
 
@@ -272,60 +163,16 @@
             return;
         }
 
-        document.getElementById('proceedBtn').style.display = 'none';
-        document.getElementById('paymentBox').style.display = 'block';
-
-        startVerificationTimer();
-    }
-
-    function copyPhoneNumber() {
-        navigator.clipboard.writeText(PHONE_NUMBER);
-        alert("Mobile number (" + PHONE_NUMBER + ") copied!\n\nOpen GPay, PhonePe, or Paytm, paste the number to complete ₹1500 payment, then click 'I Have Completed Payment'.");
-        startVerificationTimer();
-    }
-
-    function copyUpiId() {
-        navigator.clipboard.writeText(UPI_ID);
-        alert("UPI ID (agastthya2003@oksbi) copied!\n\nOpen your UPI app, paste the ID to complete ₹1500 payment, then click 'I Have Completed Payment'.");
-        startVerificationTimer();
-    }
-
-    function handleDesktopClick() {
-        copyUpiId();
-    }
-
-    function startVerificationTimer() {
-        if (timerRunning) return;
-        timerRunning = true;
-
-        let timeLeft = 15;
-        const countdownEl = document.getElementById('countdown');
-        const timerTextEl = document.getElementById('timerText');
-        const submitBtnEl = document.getElementById('submitBtn');
-
-        timerTextEl.style.display = 'block';
-
-        const interval = setInterval(() => {
-            timeLeft--;
-            countdownEl.textContent = timeLeft;
-            if (timeLeft <= 0) {
-                clearInterval(interval);
-                timerTextEl.style.display = 'none';
-                submitBtnEl.style.display = 'block';
-            }
-        }, 1000);
-    }
-
-    function submitRenewal() {
         const payload = {
-            name: document.getElementById('name').value,
-            phone: document.getElementById('phone').value,
+            name: name,
+            phone: phone,
             batch: document.getElementById('batch').value,
             joining_month: document.getElementById('joiningMonth').value
         };
 
         const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
 
+        // Create pending record in DB and save ID in session
         fetch('/api/submit-renewal/', {
             method: 'POST',
             headers: { 
@@ -337,14 +184,15 @@
         .then(res => res.json())
         .then(data => {
             if (data.status === 'success') {
-                alert('Thank you! Your renewal request has been recorded. We will confirm your payment shortly.');
-                window.location.reload();
+                // Hide proceed button & reveal Razorpay section
+                document.getElementById('proceedBtn').style.display = 'none';
+                document.getElementById('paymentBox').style.display = 'block';
             } else {
-                alert('Submission failed: ' + (data.message || 'Error submitting details'));
+                alert('Initialization failed: ' + (data.message || 'Error saving details'));
             }
         })
         .catch(err => {
-            alert('Network error submitting request: ' + err.message);
+            alert('Network error initializing renewal: ' + err.message);
         });
     }
 </script>

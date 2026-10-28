@@ -12,9 +12,10 @@ class YogaRegistrationAdmin(admin.ModelAdmin):
     search_fields = ('name', 'email', 'phone')
     list_filter = ('agreed_to_terms','batch', 'status')
     
+
 @admin.register(MonthlyRenewal)
 class MonthlyRenewalAdmin(admin.ModelAdmin):
-    list_display = ('name', 'phone', 'batch', 'renewal_month_number','status', 'submitted_at')
-    list_filter = ('batch', 'status', 'submitted_at')
+    # Removed 'razorpay_payment_id' from list_display and search_fields
+    list_display = ('name', 'phone', 'batch', 'renewal_month_number', 'status', 'submitted_at')
     search_fields = ('name', 'phone')
-    list_editable = ('status',)  # Allows updating status (Pending/Verified) directly from the list view
+    list_filter = ('status', 'batch', 'renewal_month_number')
