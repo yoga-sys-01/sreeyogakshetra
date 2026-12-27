@@ -9,8 +9,8 @@ class YogaRegistration(models.Model):
     BATCH_CHOICES = [
         ('morning-600', 'Morning: 6:00 AM – 7:00 AM'),
         ('morning-715', 'Morning: 7:15 AM – 8:15 AM'),
-        ('morning-830', 'Morning: 8:30 AM – 9:30 AM'),
         ('morning-1030', 'Morning: 10:30 AM – 11:30 AM'),
+        ('morning-1130', 'Morning: 11:30 AM – 12:30 PM'),
     ]
 
     name = models.CharField(max_length=100)

@@ -120,8 +120,8 @@ def whatsapp_redirect_bridge(request, booking_id):
     whatsapp_groups = {
         "morning-600": "https://chat.whatsapp.com/Khj3XdeZPcgIOcCDUE10mZ",
         "morning-715": "https://chat.whatsapp.com/Endoazunz3g5QgQ9n4p19q",
-        "morning-830": "https://chat.whatsapp.com/BMVPozajlrCF5dj10vInv0",
         "morning-1030":"https://chat.whatsapp.com/K9GrQ92hpLTHgIwavbNMUh?s=cl&p=a&mlu=4&ilr=4",
+        "morning-1130":"https://chat.whatsapp.com/Ie04dnrwHyf1EPgTimEY2G?s=cl&p=a&iam=2",
     }
     
     target_url = whatsapp_groups.get(user_record.batch, "https://chat.whatsapp.com/DEFAULT_FALLBACK")
